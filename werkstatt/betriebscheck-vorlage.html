@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Betriebscheck handwerksmAIster</title>
+<style>
+:root{--or:#F05A28;--ink:#262826;--grau:#5F6461;--beton:#CFCBC3;--papier:#F3F0E8;--linie:#DDD9D1;--weiss:#FBFAF6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:var(--weiss);padding:34px 0 30px}
+header .mark{width:44px;height:6px;background:var(--or);margin-bottom:16px}
+header h1{font-size:clamp(40px,8vw,64px)}
+header h1 b{color:var(--or);font-weight:400}
+header p{max-width:640px;margin:12px 0 0;color:#E6E2D8;font-size:17px}
+.vorschau{background:var(--or);color:var(--ink);font-weight:600;font-size:14px;padding:8px 0}
+main{padding:28px 0 60px}
+.prog{position:sticky;top:0;z-index:5;background:var(--papier);padding:10px 0;border-bottom:1px solid var(--linie);display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.prog .bar{flex:1;height:8px;background:var(--linie);border-radius:2px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--or);transition:width .2s}
+form{display:grid;gap:14px;margin-top:18px}
+fieldset{border:1px solid var(--linie);background:var(--weiss);border-radius:2px;padding:14px 16px 16px;margin:0}
+legend{font-weight:700;font-size:16px;padding:0 4px}
+legend small{font-weight:500;color:var(--grau)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--beton);border-radius:2px;font-size:15px;cursor:pointer;background:var(--papier)}
+.opts input:checked+span{background:var(--ink);color:var(--weiss);border-color:var(--ink)}
+.opts input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.btn{font:600 16px Inter,system-ui,sans-serif;min-height:48px;padding:0 20px;border-radius:2px;border:2px solid var(--ink);background:var(--ink);color:var(--weiss);cursor:pointer}
+.btn:disabled{background:var(--beton);border-color:var(--beton);color:var(--grau);cursor:not-allowed}
+.btn.light{background:transparent;color:var(--ink)}
+.go{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.go small{color:var(--grau);font-size:14px}
+#res{margin-top:34px;display:grid;gap:16px}
+#res[hidden]{display:none}
+.card{background:var(--weiss);border:1px solid var(--linie);border-radius:2px;padding:18px}
+.card.main{border:2px solid var(--ink)}
+.lbl{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grau);margin-bottom:4px}
+.card h2{font-size:40px}
+.card h2 span{color:var(--grau);font-size:26px}
+.card p{margin:6px 0 0}
+.next{display:grid;gap:10px;margin-top:8px}
+.next div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--linie);padding-top:10px}
+.next b{font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-weight:400;font-size:34px;line-height:.9;color:var(--or)}
+.next strong{display:block;font-size:17px}
+.next small{display:block;color:var(--grau);font-size:14px}
+.later{font-size:14px;color:var(--grau);margin-top:10px}
+.mon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.mon div{border-top:3px solid var(--ink);padding-top:6px;font-size:15px}
+.mon div:first-child{border-top-color:var(--or)}
+.mon b{display:block;font-size:13px;color:var(--grau)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ul.why{margin:6px 0 0;padding-left:20px}
+ul.why li{margin-bottom:4px}
+.act{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ok{color:var(--ink);font-weight:600;font-size:14px}
+footer{border-top:1px solid var(--linie);padding:20px 0 40px;font-size:13.5px;color:var(--grau)}
+footer a{color:var(--ink)}
+@media(max-width:620px){.mon,.two{grid-template-columns:minmax(0,1fr)}.card h2{font-size:34px}}
+@media print{.prog,form,.go,.act,header p{display:none}#res{margin-top:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="mark"></div><h1>Betriebscheck <b>handwerksmAIster</b></h1><p>Zwölf kurze Fragen zu deinem Betrieb. Danach siehst du, mit welchen drei Karten du anfangen solltest und was du erst mal liegen lassen kannst. Die Seite speichert nichts und schickt nichts weg.</p></div></header>
+<div class="vorschau" id="vorschau" hidden><div class="wrap">Vorschau. Noch ist keine Karte in Skool online, deshalb zählt das ganze Startpaket als verfügbar.</div></div>
+<main class="wrap">
+  <div class="prog" aria-live="polite"><span id="cnt">0 von 12</span><div class="bar"><i id="bar"></i></div></div>
+  <form id="f" onsubmit="return false"></form>
+  <div class="go"><button class="btn" id="show" type="button" disabled>Fahrplan zeigen</button><small id="hint">Beantworte erst alle Fragen. Bei den Zeitfressern reicht auch keiner.</small></div>
+  <section id="res" hidden aria-live="polite"></section>
+</main>
+<footer><div class="wrap">Ein Angebot von Handwerk einfach sichtbar, Anne Brussig. <span id="legal"></span></div></footer>
+<script>
+/*KARTEN*/
+const Q=[
+ {k:"gewerk",q:"Gewerk",o:[["maler","Maler und Lackierer"],["dach","Dachdecker, Zimmerer, Klempner"],["shk","SHK, Elektro"],["ausbau","Tischler, Fliesen, Boden, andere Ausbaugewerke"],["bau","Bauhauptgewerbe, GaLaBau"]]},
+ {k:"groesse",q:"Wie viele arbeiten im Betrieb?",o:[["s","allein oder bis 4"],["m","5 bis 9"],["l","10 bis 20"]]},
+ {k:"buero",q:"Wer macht Büro und Marketing?",o:[["inhaber","der Inhaber, meistens abends"],["teil","Inhaber und eine Teilzeitkraft"],["fest","ein festes Büro"]]},
+ {k:"ki",q:"Wie viel KI-Erfahrung habt ihr?",o:[["nie","noch nie genutzt"],["probiert","ausprobiert"],["regel","nutze ich regelmäßig"]]},
+ {k:"zeit",q:"Wie viel Zeit pro Woche ist realistisch?",o:[["15","15 Minuten"],["60","etwa eine Stunde"],["120","zwei Stunden oder mehr"]]},
+ {k:"anfragen",q:"Wie ist die Anfragelage?",o:[["wenig","zu wenig passende Anfragen"],["passt","passt"],["viel","zu viele, wir sagen ab"]]},
+ {k:"personal",q:"Sucht ihr Personal?",o:[["nein","gerade nicht"],["azubi","Azubi gesucht"],["dringend","Fachkraft dringend gesucht"]]},
+ {k:"gbp",q:"Google-Unternehmensprofil",o:[["keins","keins oder weiß ich nicht"],["selten","vorhanden, selten gepflegt"],["aktiv","aktiv mit Bewertungen"]]},
+ {k:"web",q:"Website",o:[["keine","keine"],["alt","veraltet"],["aktuell","aktuell, auch mit Referenzen"]]},
+ {k:"social",q:"Social Media",o:[["nicht","machen wir nicht"],["selten","unregelmäßig"],["viel","regelmäßig, kostet aber viel Zeit"]]},
+ {k:"fresser",q:"Größte Zeitfresser",multi:2,o:[["angebot","Angebote schreiben und nachfassen"],["mail","Mails, Telefon, Rückrufe"],["doku","Baustellendoku und Berichte"],["content","Beiträge für Google und Social Media"],["bewerb","Bewerbungen und Einarbeitung"],["ablage","Ablage und Suchen"]]},
+ {k:"tarif",q:"Welchen Claude-Tarif nutzt ihr?",o:[["kein","noch keinen"],["pro","Free oder Pro"],["team","Team mit Auftragsverarbeitung"]]}
+];
+const $=s=>document.getElementById(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const K={};DATEN.karten.forEach(c=>K[c.id]=c);
+const avail=id=>K[id]&&(DATEN.vorschau?K[id].welle===1:K[id].online);
+if(DATEN.vorschau)$("vorschau").hidden=false;
+const legal=[];if(DATEN.impressum)legal.push(`<a href="${esc(DATEN.impressum)}">Impressum</a>`);if(DATEN.datenschutz)legal.push(`<a href="${esc(DATEN.datenschutz)}">Datenschutz</a>`);$("legal").innerHTML=legal.join(" · ");
+
+$("f").innerHTML=Q.map((q,i)=>`<fieldset><legend>${i+1}. ${q.q}${q.multi?" <small>bis zu zwei</small>":""}</legend><div class="opts">${q.o.map(o=>`<label><input type="${q.multi?"checkbox":"radio"}" name="${q.k}" value="${o[0]}"><span>${o[1]}</span></label>`).join("")}</div></fieldset>`).join("");
+function answers(){const a={};Q.forEach(q=>{const el=[...document.querySelectorAll(`[name="${q.k}"]:checked`)].map(x=>x.value);a[q.k]=q.multi?el:el[0]});return a}
+function progress(){const a=answers();const n=Q.filter(q=>q.multi?true:a[q.k]).length;const req=Q.filter(q=>!q.multi).every(q=>a[q.k]);
+ const shown=Q.filter(q=>q.multi?a[q.k].length:a[q.k]).length;$("cnt").textContent=`${shown} von 12`;$("bar").style.width=(shown/12*100)+"%";$("show").disabled=!req;$("hint").hidden=req}
+$("f").addEventListener("change",e=>{if(e.target.name==="fresser"){const on=[...document.querySelectorAll('[name="fresser"]:checked')];if(on.length>2)e.target.checked=false}progress();if(!$("res").hidden)render()});
+
+const PATHN={S:"Sichtbar werden",K:"Kunden gewinnen und halten",B:"Büro und Baustelle entlasten",P:"Mitarbeiter finden und halten"};
+const FRONT={angebot:["V-11","V-10"],mail:["V-03","B-01"],doku:["X-03","X-01","X-02"],content:["M-14","M-12","X-02"],bewerb:["P-02","P-01"],ablage:["B-02","X-09"]};
+const FLBL={};Q.find(q=>q.k==="fresser").o.forEach(o=>FLBL[o[0]]=o[1]);
+const MORE_VIS=["M-02","M-14","M-15","M-09","M-04","M-11","M-12","M-19"];
+function evaluate(a){const why=[];const sc={S:0,K:0,B:0,P:0};const F=a.fresser||[];
+ if(a.anfragen==="wenig")sc.S+=3;if(a.anfragen==="viel"){sc.K+=3;sc.S-=3;sc.B+=1}if(a.anfragen==="passt")sc.K+=1;
+ if(a.gbp==="keins")sc.S+=2;if(a.gbp==="selten")sc.S+=1;if(a.web!=="aktuell")sc.S+=1;
+ if(a.personal==="dringend")sc.P+=5;if(a.personal==="azubi")sc.P+=2;
+ if(F.includes("angebot"))sc.K+=3;if(F.includes("mail")){sc.B+=2;sc.K+=1}if(F.includes("doku"))sc.B+=3;if(F.includes("content"))sc.S+=2;if(F.includes("bewerb"))sc.P+=2;if(F.includes("ablage"))sc.B+=2;
+ if(a.buero==="inhaber")sc.B+=1;
+ const rank=Object.entries(sc).sort((x,y)=>y[1]-x[1]);const prim=rank[0][0];const sec=rank[1][1]>=2?rank[1][0]:null;
+ if(a.personal==="dringend")why.push("Wenn dringend eine Fachkraft fehlt, geht das vor Marketing.");
+ if(a.anfragen==="viel")why.push("Ihr habt genug Anfragen. Mehr Werbung bringt gerade nichts, erst müssen die Anfragen sauber laufen.");
+ if(a.anfragen==="wenig"&&a.gbp!=="aktiv")why.push("Zu wenig Anfragen und kein gepflegtes Google-Profil, also zuerst das Fundament bei Google.");
+ F.forEach(f=>why.push(`Dein Zeitfresser ${FLBL[f]} holt ${FRONT[f].join(" und ")} nach vorne.`));
+ const ORDER={S:[...(a.gbp!=="aktiv"?["M-01"]:[]),"M-02",...(a.gbp!=="keins"?["M-23"]:[]),"X-02","X-03","X-04",...(a.web!=="keine"?["M-10"]:[]),...(a.social!=="nicht"?["M-14"]:[]),"M-24","M-13","M-09","M-12"],
+  K:["V-03","V-11","V-10","V-01","V-02","V-05","V-12","V-15","V-17"],B:["X-03","V-03","B-01","X-01","V-11","B-05","B-02","X-07","B-10"],
+  P:["P-01","P-02",...(a.social!=="nicht"?["M-14"]:[]),...(a.personal==="azubi"?["P-07"]:[]),"P-03","P-04"]};
+ let seq=[ORDER[prim][0]];F.forEach(f=>seq.push(...FRONT[f]));seq.push(...ORDER[prim]);if(sec)seq.push(...ORDER[sec]);seq=[...new Set(seq)];
+ const excl=[];const notes={};
+ const ok=id=>{const c=K[id];if(!c)return false;
+  if(id==="M-10"&&a.web==="keine"){excl.push([id,"braucht eine Website"]);return false}
+  if((id==="M-23"||id==="M-24")&&a.gbp==="keins"){excl.push([id,"braucht ein Google-Profil"]);return false}
+  if(id==="M-14"&&a.social==="nicht"&&!F.includes("content")){excl.push([id,"braucht einen Social-Media-Kanal"]);return false}
+  if(a.anfragen==="viel"&&MORE_VIS.includes(id)){excl.push([id,"mehr Sichtbarkeit bringt euch gerade nichts"]);return false}
+  if(a.tarif!=="team"&&(c.dsk>=4||id==="B-01")){excl.push([id,"braucht den Team-Tarif, weil Kundendaten in die KI gehen"]);return false}
+  if(a.zeit==="15"&&c.format==="W"){excl.push([id,"wird bei Gemeinsam einrichten gemacht, lohnt sich erst ab einer Stunde pro Woche"]);return false}
+  if(c.dsk===3&&a.tarif!=="team")notes[id]="mit der Vorlagen-Variante ohne Kundendaten";return true};
+ let cand=seq.filter(ok);
+ if(a.zeit==="15"){const e1=cand.filter(id=>K[id].einrichtung===1);const rest=cand.filter(id=>K[id].einrichtung!==1);cand=[...e1,...rest];why.push("Bei 15 Minuten pro Woche kommen Karten mit wenig Einrichtung zuerst.")}
+ const live=cand.filter(avail),soon=cand.filter(id=>!avail(id));
+ const next=live.slice(0,3);const start=next.find(id=>K[id].einrichtung===1)||next[0];
+ const pace=a.zeit==="15"?1:a.zeit==="60"?2:3;const months=[0,1,2].map(m=>live.slice(m*pace,(m+1)*pace));
+ const gl=["GL1","GL2","GL3","GL4","GL5"];if(a.zeit!=="15"||a.ki==="regel")gl.push("GL6");if(a.ki==="regel"&&a.groesse==="l"&&a.zeit==="120")gl.push("GL7");
+ const stand=a.tarif==="kein"&&a.ki==="nie"?"Noch kein KI-Werkzeug eingerichtet":a.ki==="regel"?"Du nutzt KI schon und bist bereit für feste Vorlagen":"Du fängst mit KI gerade an";
+ const ziel=a.ki==="regel"?"In 90 Tagen laufen mehrere Aufgaben mit fester Vorlage, die ersten starten automatisch":"In 90 Tagen hast du die ersten Aufgaben mit KI erledigt, eine davon mit fester Vorlage";
+ const tarif=a.tarif==="kein"?"Starte mit Claude Free oder Pro und ohne Kundendaten. Den Team-Tarif brauchst du erst, wenn Karten mit Kundendaten drankommen. Wie du das Konto einrichtest, zeigt die Tech-Demo TD-01.":a.tarif==="pro"?"Pro reicht für den Start. Karten mit Kundendaten nutzt du in der Vorlagen-Variante.":"Mit dem Team-Tarif gehen alle Karten. Kundendaten gehören nur in die Projekte, die ihr dafür freigegeben habt.";
+ const nicht=[];if(a.anfragen==="viel")nicht.push("Zusätzliche Sichtbarkeit, erst die Anfragen sauber abarbeiten");if(a.personal==="nein"&&prim!=="P"&&sec!=="P")nicht.push("Der Bereich Mitarbeiter, solange ihr niemanden sucht");if(a.zeit==="15")nicht.push("Automatisierungen, erst wenn zwei Karten mit fester Vorlage laufen");
+ const primLive=ORDER[prim].some(id=>K[id]&&avail(id));
+ return {prim,sec,next,start,months,gl,stand,ziel,tarif,nicht,excl,notes,why,F,soon,primLive}}
+let last=null;
+function render(){const a=answers();const r=evaluate(a);last={a,r};
+ const cardLi=(id,i)=>{const c=K[id];return `<div><b>${i+1}</b><span><strong>${id} ${esc(c.name)}</strong><small>Kurs ${esc(c.kurs)}${c.ordner?", Ordner "+esc(c.ordner):""}${r.notes[id]?", "+r.notes[id]:""}</small></span></div>`};
+ const exclU=[...new Map(r.excl.map(e=>[e[0],e])).values()].slice(0,4);
+ const soon=r.soon.filter(id=>!r.next.includes(id)).slice(0,3);
+ $("res").innerHTML=`<div class="card main"><div class="lbl">Dein Schwerpunkt</div><h2>${PATHN[r.prim]}${r.sec?` <span>danach ${PATHN[r.sec]}</span>`:""}</h2>
+  ${r.primLive?"":`<p>Für diesen Schwerpunkt gibt es in der Community noch keine fertige Karte. Bis sie kommt, fängst du mit dem an, was dir sonst am meisten Zeit spart.</p>`}
+  ${r.start?`<p>Fang mit <b>${r.start} ${esc(K[r.start].name)}</b> an. ${K[r.start].regel?"Das richtest du einmal als Regel ein, ganz ohne KI.":"Davon hast du schnell ein erstes Ergebnis, das du direkt nutzen kannst."}</p>`:`<p>Richte zuerst dein Claude-Konto ein, die Tech-Demo TD-01 zeigt wie.</p>`}</div>
+ <div class="card"><div class="lbl">Deine nächsten drei Karten</div><div class="next">${r.next.map(cardLi).join("")}</div>${soon.length?`<p class="later">Kommt bald in die Community und passt auch zu dir. ${soon.map(id=>id+" "+esc(K[id].name)).join(", ")}.</p>`:""}</div>
+ <div class="card"><div class="lbl">So viel pro Monat</div><div class="mon">${r.months.map((m,i)=>`<div><b>Monat ${i+1}</b>${m.join(", ")||"Wiederholen und festigen"}</div>`).join("")}</div></div>
+ <div class="two"><div class="card"><div class="lbl">Wo du stehst</div><p>${r.stand}.</p></div><div class="card"><div class="lbl">Wo du hinwillst</div><p>${r.ziel}.</p></div></div>
+ <div class="card"><div class="lbl">Grundlagen zuerst</div><p>${r.gl.map(g=>g+" "+esc(DATEN.grundlagen[g]||"")).join(", ")}.</p></div>
+ <div class="card"><div class="lbl">Dein Claude-Tarif</div><p>${r.tarif}</p></div>
+ ${r.nicht.length||exclU.length?`<div class="card"><div class="lbl">Erst mal liegen lassen</div><p>${[...r.nicht,...exclU.map(e=>e[0]+" "+esc(K[e[0]].name)+", "+e[1])].join(". ")}.</p></div>`:""}
+ <div class="card"><div class="lbl">Warum</div><ul class="why">${r.why.map(w=>`<li>${esc(w)}</li>`).join("")||"<li>Keine besondere Regel hat gegriffen, die Reihenfolge folgt dem Schwerpunkt.</li>"}</ul></div>
+ <div class="card"><div class="lbl">Und jetzt</div><p>Kopier deinen Fahrplan und stell dich in der Community in der Kategorie Vorstellen vor, mit Gewerk, Größe, Region und deiner ersten Karte.</p>
+  <div class="act" style="margin-top:12px"><button class="btn" type="button" id="copy">Fahrplan kopieren</button>${DATEN.skool?`<a class="btn light" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(DATEN.skool)}">Zur Community</a>`:""}<button class="btn light" type="button" onclick="window.print()">Drucken</button><span class="ok" id="copied" aria-live="polite"></span></div></div>`;
+ $("res").hidden=false;$("copy").addEventListener("click",copy)}
+function text(){const {a,r}=last;const lab=k=>{const q=Q.find(x=>x.k===k);const v=a[k];return Array.isArray(v)?v.map(x=>q.o.find(o=>o[0]===x)[1]).join(", ")||"keiner":q.o.find(o=>o[0]===v)[1]};
+ return ["Mein Betriebscheck",
+  `Gewerk ${lab("gewerk")}, ${lab("groesse")} Personen, Büro ${lab("buero")}`,
+  `Zeit pro Woche ${lab("zeit")}, Anfragen ${lab("anfragen")}, Zeitfresser ${lab("fresser")}`,
+  `Schwerpunkt ${PATHN[r.prim]}${r.sec?", danach "+PATHN[r.sec]:""}`,
+  `Erste Karte ${r.start?r.start+" "+K[r.start].name:"Claude-Konto einrichten"}`,
+  `Nächste Karten ${r.next.map(id=>id+" "+K[id].name).join(", ")}`].join("\n")}
+function copy(){const t=text();const done=()=>{$("copied").textContent="Kopiert"};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
+function fallback(t,done){const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){$("copied").textContent="Bitte markieren und kopieren"}document.body.removeChild(ta)}
+$("show").addEventListener("click",()=>{render();$("res").scrollIntoView({behavior:"smooth",block:"start"})});
+progress();
+</script>
+</body>
+</html>

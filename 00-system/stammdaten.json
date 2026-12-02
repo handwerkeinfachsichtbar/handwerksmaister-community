@@ -1,0 +1,173 @@
+{
+ "gruppen": {
+  "S": "Steuerung",
+  "K": "Kern",
+  "U": "Unterstützung"
+ },
+ "bereiche": {
+  "GR": {
+   "name": "Das KI-Fundament",
+   "gruppe": "S",
+   "beschreibung": "Digitalisierung, Qualität, Datenschutz"
+  },
+  "ST": {
+   "name": "Den Betrieb steuern",
+   "gruppe": "S",
+   "beschreibung": "Planung, Kennzahlen, Ressourcen"
+  },
+  "SI": {
+   "name": "Sichtbar werden",
+   "gruppe": "K",
+   "beschreibung": "Marketing und digitale Sichtbarkeit"
+  },
+  "KG": {
+   "name": "Kunden gewinnen",
+   "gruppe": "K",
+   "beschreibung": "Anfrage, Beratung, Angebot"
+  },
+  "AU": {
+   "name": "Aufträge begleiten",
+   "gruppe": "K",
+   "beschreibung": "Auftragsabwicklung und Dokumentation"
+  },
+  "KB": {
+   "name": "Kunden halten",
+   "gruppe": "K",
+   "beschreibung": "Abschluss, Bewertung, Kundenbindung"
+  },
+  "PE": {
+   "name": "Mitarbeiter finden und halten",
+   "gruppe": "U",
+   "beschreibung": "Personal, Recruiting, Employer Branding"
+  },
+  "BU": {
+   "name": "Büro entlasten",
+   "gruppe": "U",
+   "beschreibung": "Verwaltung, Büro, Finanzen, Einkauf"
+  },
+  "WI": {
+   "name": "Wissen sichern",
+   "gruppe": "U",
+   "beschreibung": "Wissensmanagement und Standards"
+  }
+ },
+ "status": {
+  "eigene-karte": {
+   "name": "Eigene Karte",
+   "beschreibung": "Eigenständige Aufgabe mit eigenem Auslöser und Ergebnis"
+  },
+  "teilprozess": {
+   "name": "Teilprozess",
+   "beschreibung": "Ist ein Schritt einer anderen Aufgabe und wird dort als Abschnitt geführt"
+  },
+  "zusammengefuehrt": {
+   "name": "Zusammengeführt",
+   "beschreibung": "Doppelt zu einer anderen Aufgabe, gleicher Auslöser und gleicher Empfänger"
+  },
+  "variante": {
+   "name": "Variante",
+   "beschreibung": "Gleiche Methode wie die Elternkarte, unterscheidet sich nur durch die Vorlage"
+  },
+  "methode": {
+   "name": "Methode",
+   "beschreibung": "Beschreibt ein Vorgehen, keine Aufgabe, und wird Methodenvideo"
+  },
+  "grundlage": {
+   "name": "Grundlage",
+   "beschreibung": "Einmalige Voraussetzung für viele Aufgaben, wird im Fundament gelehrt"
+  },
+  "leitplanke": {
+   "name": "Leitplanke",
+   "beschreibung": "Kein Prozess, sondern eine Regel, was nie passieren darf"
+  },
+  "menschlich": {
+   "name": "Bewusst menschlich",
+   "beschreibung": "Fachurteil, Haftung oder Beziehung, KI höchstens als Vorbereitung"
+  },
+  "fachsoftware": {
+   "name": "Fachsoftware",
+   "beschreibung": "Klassische Software oder Großhändlerportal löst es ohne KI"
+  },
+  "community-service": {
+   "name": "Community-Service",
+   "beschreibung": "Lohnt sich nicht für einen Betrieb allein, übernimmt die Community"
+  }
+ },
+ "lernformate": {
+  "T": "Karte und Umsetzungsvideo",
+  "D": "Karte und Tech-Demo",
+  "K": "Karte mit Vorlage",
+  "A": "Kurzanleitung",
+  "W": "Karte und Gemeinsam einrichten",
+  "G": "Grundlagenmodul",
+  "-": "Abschnitt in Elternkarte",
+  "X": "Kein Lernmaterial"
+ },
+ "reifegrad": {
+  "0": {
+   "name": "Werkzeug bereitlegen",
+   "beschreibung": "Einmal pro Betrieb. Konto, Wissenspaket, Fotoordner, Freigaberegel und Datenschutzklärung stehen."
+  },
+  "1": {
+   "name": "Von Hand mit KI",
+   "beschreibung": "Du gibst Material und einen Auftrag aus der Karte in den Chat und prüfst das Ergebnis."
+  },
+  "2": {
+   "name": "Mit fester Vorlage",
+   "beschreibung": "Ein eingerichtetes Projekt oder ein Skill kennt Betriebswissen, Tonfall und Ausgabeform. Das Ergebnis ist jedes Mal gleich gut."
+  },
+  "3": {
+   "name": "Läuft automatisch an",
+   "beschreibung": "Ein Ereignis, eine Uhrzeit oder ein Ordner startet den Ablauf. Du gibst nur noch frei."
+  },
+  "4": {
+   "name": "Greift ineinander",
+   "beschreibung": "Mehrere Aufgaben lesen aus derselben Projekt- oder Kundenliste und lösen sich gegenseitig aus."
+  }
+ },
+ "mvp": {
+  "M": "Must-have, Startpaket",
+  "S": "Should-have",
+  "C": "Could-have",
+  "N": "Not-now",
+  "-": "mit Elternkarte"
+ },
+ "datenschutzklassen": {
+  "1": "Klasse 1, keine personenbezogenen Daten",
+  "2": "Klasse 2, Fotos und Betriebsdaten mit wenig Personenbezug",
+  "3": "Klasse 3, Kundendaten, Team-Tarif mit AVV oder Vorlagen-Variante ohne Kundendaten",
+  "4": "Klasse 4, sensible Daten, nur anonymisiert oder ohne KI"
+ },
+ "kurse": {
+  "00": "Hier geht's los",
+  "01": "Das KI-Fundament",
+  "02": "Sichtbar werden",
+  "03": "Kunden gewinnen und halten",
+  "04": "Büro und Baustelle entlasten",
+  "05": "Mitarbeiter finden und halten",
+  "06": "Abläufe verbinden",
+  "07": "Nachschlagen und Werkzeugkasten"
+ },
+ "pfade": {
+  "F": "Startstrecke",
+  "S": "Sichtbar werden",
+  "K": "Kunden gewinnen und halten",
+  "B": "Büro und Baustelle entlasten",
+  "P": "Mitarbeiter finden und halten"
+ },
+ "freigabe": [
+  "entwurf",
+  "in-pruefung",
+  "freigegeben",
+  "veroeffentlicht",
+  "veraltet",
+  "archiviert"
+ ],
+ "pruefintervall_monate": {
+  "techdemo": 3,
+  "prozess": 6,
+  "material": 6,
+  "methode": 12,
+  "grundlage": 12
+ }
+}

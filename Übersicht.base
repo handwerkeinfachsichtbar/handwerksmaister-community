@@ -1,0 +1,71 @@
+views:
+  - type: table
+    name: "Alle Prozesse"
+    filters:
+      and:
+        - 'typ == "prozess"'
+    order:
+      - file.name
+      - note.kartenname
+      - note.status
+      - note.welle
+      - note.freigabe
+      - note.zielstufe
+      - note.naechste_pruefung
+  - type: table
+    name: "Startpaket"
+    filters:
+      and:
+        - 'typ == "prozess"'
+        - 'status == "eigene-karte"'
+        - 'welle == 1'
+    order:
+      - file.name
+      - note.kartenname
+      - note.freigabe
+      - note.version
+      - note.skool_url
+  - type: table
+    name: "In Arbeit"
+    filters:
+      and:
+        - 'freigabe == "in-pruefung"'
+    order:
+      - file.name
+      - note.typ
+      - note.geaendert
+      - note.aenderung
+  - type: table
+    name: "Material"
+    filters:
+      and:
+        - 'typ == "material"'
+    order:
+      - file.name
+      - note.titel
+      - note.art
+      - note.erste_karte
+      - note.freigabe
+  - type: table
+    name: "Videos"
+    filters:
+      or:
+        - 'typ == "grundlage"'
+        - 'typ == "methode"'
+        - 'typ == "techdemo"'
+    order:
+      - file.name
+      - note.name
+      - note.welle
+      - note.freigabe
+      - note.video_url
+  - type: table
+    name: "Zu prüfen"
+    filters:
+      and:
+        - 'pruefen != "nein"'
+        - 'pruefen != ""'
+    order:
+      - file.name
+      - note.typ
+      - note.pruefen
