@@ -1,0 +1,8 @@
+ausgabe/*
+!ausgabe/README.md
+.DS_Store
+__pycache__/
+.obsidian/workspace*.json
+.obsidian/cache
+.claude/settings.local.json
+.DS_Store
