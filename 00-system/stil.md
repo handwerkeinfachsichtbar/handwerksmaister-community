@@ -5,6 +5,7 @@ Alles, was Mitglieder oder Anne lesen, klingt so, wie Anne spricht und schreibt.
 ## Regeln
 
 - Deutsch, du-Form, locker und klar.
+- Immer direkt per du ansprechen, auch in Beschreibungen von Gruppe, Kursen und Terminen. Nicht über „Handwerksbetriebe“ oder „Mitglieder“ in der dritten Person schreiben, sondern „du“ und „dein Betrieb“.
 - Keine Gedankenstriche, weder kurze noch lange.
 - Doppelpunkte möglichst vermeiden. Lieber zwei Sätze.
 - Erzählender Text in ganzen Sätzen, keine abgehackten Kurzsätze. Einzelne kurze Pointen sind in Ordnung.
