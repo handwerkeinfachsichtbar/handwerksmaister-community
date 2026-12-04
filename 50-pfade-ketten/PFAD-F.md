@@ -31,5 +31,5 @@ Die Reihenfolge steht unten. Jede Überschrift ist ein Ordner in Skool, jede Zei
 ## Woche 2
 
 - Fotoordner anlegen
-- M-02 erste Karte aus dem Betriebscheck umsetzen (
+- M-02 erste Aufgabe aus dem Betriebscheck umsetzen (
 - V-03 oder X-03)

@@ -67,8 +67,8 @@ footer a{color:var(--ink)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="mark"></div><h1>Betriebscheck <b>handwerksmAIster</b></h1><p>Zwölf kurze Fragen zu deinem Betrieb. Danach siehst du, mit welchen drei Karten du anfangen solltest und was du erst mal liegen lassen kannst. Die Seite speichert nichts und schickt nichts weg.</p></div></header>
-<div class="vorschau" id="vorschau" hidden><div class="wrap">Vorschau. Noch ist keine Karte in Skool online, deshalb zählt das ganze Startpaket als verfügbar.</div></div>
+<header><div class="wrap"><div class="mark"></div><h1>Betriebscheck <b>handwerksmAIster</b></h1><p>Zwölf kurze Fragen zu deinem Betrieb. Danach siehst du, mit welchen drei Aufgaben du anfangen solltest und was du erst mal liegen lassen kannst. Die Seite speichert nichts und schickt nichts weg.</p></div></header>
+<div class="vorschau" id="vorschau" hidden><div class="wrap">Vorschau. Noch ist keine Aufgabe in Skool online, deshalb zählt das ganze Startpaket als verfügbar.</div></div>
 <main class="wrap">
   <div class="prog" aria-live="polite"><span id="cnt">0 von 12</span><div class="bar"><i id="bar"></i></div></div>
   <form id="f" onsubmit="return false"></form>
@@ -134,15 +134,15 @@ function evaluate(a){const why=[];const sc={S:0,K:0,B:0,P:0};const F=a.fresser||
   if(a.zeit==="15"&&c.format==="W"){excl.push([id,"wird bei Gemeinsam einrichten gemacht, lohnt sich erst ab einer Stunde pro Woche"]);return false}
   if(c.dsk===3&&a.tarif!=="team")notes[id]="mit der Vorlagen-Variante ohne Kundendaten";return true};
  let cand=seq.filter(ok);
- if(a.zeit==="15"){const e1=cand.filter(id=>K[id].einrichtung===1);const rest=cand.filter(id=>K[id].einrichtung!==1);cand=[...e1,...rest];why.push("Bei 15 Minuten pro Woche kommen Karten mit wenig Einrichtung zuerst.")}
+ if(a.zeit==="15"){const e1=cand.filter(id=>K[id].einrichtung===1);const rest=cand.filter(id=>K[id].einrichtung!==1);cand=[...e1,...rest];why.push("Bei 15 Minuten pro Woche kommen Aufgaben mit wenig Einrichtung zuerst.")}
  const live=cand.filter(avail),soon=cand.filter(id=>!avail(id));
  const next=live.slice(0,3);const start=next.find(id=>K[id].einrichtung===1)||next[0];
  const pace=a.zeit==="15"?1:a.zeit==="60"?2:3;const months=[0,1,2].map(m=>live.slice(m*pace,(m+1)*pace));
  const gl=["GL1","GL2","GL3","GL4","GL5"];if(a.zeit!=="15"||a.ki==="regel")gl.push("GL6");if(a.ki==="regel"&&a.groesse==="l"&&a.zeit==="120")gl.push("GL7");
  const stand=a.tarif==="kein"&&a.ki==="nie"?"Noch kein KI-Werkzeug eingerichtet":a.ki==="regel"?"Du nutzt KI schon und bist bereit für feste Vorlagen":"Du fängst mit KI gerade an";
  const ziel=a.ki==="regel"?"In 90 Tagen laufen mehrere Aufgaben mit fester Vorlage, die ersten starten automatisch":"In 90 Tagen hast du die ersten Aufgaben mit KI erledigt, eine davon mit fester Vorlage";
- const tarif=a.tarif==="kein"?"Starte mit Claude Free oder Pro und ohne Kundendaten. Den Team-Tarif brauchst du erst, wenn Karten mit Kundendaten drankommen. Wie du das Konto einrichtest, zeigt die Tech-Demo TD-01.":a.tarif==="pro"?"Pro reicht für den Start. Karten mit Kundendaten nutzt du in der Vorlagen-Variante.":"Mit dem Team-Tarif gehen alle Karten. Kundendaten gehören nur in die Projekte, die ihr dafür freigegeben habt.";
- const nicht=[];if(a.anfragen==="viel")nicht.push("Zusätzliche Sichtbarkeit, erst die Anfragen sauber abarbeiten");if(a.personal==="nein"&&prim!=="P"&&sec!=="P")nicht.push("Der Bereich Mitarbeiter, solange ihr niemanden sucht");if(a.zeit==="15")nicht.push("Automatisierungen, erst wenn zwei Karten mit fester Vorlage laufen");
+ const tarif=a.tarif==="kein"?"Starte mit Claude Free oder Pro und ohne Kundendaten. Den Team-Tarif brauchst du erst, wenn Aufgaben mit Kundendaten drankommen. Wie du das Konto einrichtest, zeigt die Tech-Demo TD-01.":a.tarif==="pro"?"Pro reicht für den Start. Aufgaben mit Kundendaten nutzt du in der Vorlagen-Variante.":"Mit dem Team-Tarif gehen alle Aufgaben. Kundendaten gehören nur in die Projekte, die ihr dafür freigegeben habt.";
+ const nicht=[];if(a.anfragen==="viel")nicht.push("Zusätzliche Sichtbarkeit, erst die Anfragen sauber abarbeiten");if(a.personal==="nein"&&prim!=="P"&&sec!=="P")nicht.push("Der Bereich Mitarbeiter, solange ihr niemanden sucht");if(a.zeit==="15")nicht.push("Automatisierungen, erst wenn zwei Aufgaben mit fester Vorlage laufen");
  const primLive=ORDER[prim].some(id=>K[id]&&avail(id));
  return {prim,sec,next,start,months,gl,stand,ziel,tarif,nicht,excl,notes,why,F,soon,primLive}}
 let last=null;
@@ -151,16 +151,16 @@ function render(){const a=answers();const r=evaluate(a);last={a,r};
  const exclU=[...new Map(r.excl.map(e=>[e[0],e])).values()].slice(0,4);
  const soon=r.soon.filter(id=>!r.next.includes(id)).slice(0,3);
  $("res").innerHTML=`<div class="card main"><div class="lbl">Dein Schwerpunkt</div><h2>${PATHN[r.prim]}${r.sec?` <span>danach ${PATHN[r.sec]}</span>`:""}</h2>
-  ${r.primLive?"":`<p>Für diesen Schwerpunkt gibt es in der Community noch keine fertige Karte. Bis sie kommt, fängst du mit dem an, was dir sonst am meisten Zeit spart.</p>`}
+  ${r.primLive?"":`<p>Für diesen Schwerpunkt gibt es in der Community noch keine fertige Aufgabe. Bis sie kommt, fängst du mit dem an, was dir sonst am meisten Zeit spart.</p>`}
   ${r.start?`<p>Fang mit <b>${r.start} ${esc(K[r.start].name)}</b> an. ${K[r.start].regel?"Das richtest du einmal als Regel ein, ganz ohne KI.":"Davon hast du schnell ein erstes Ergebnis, das du direkt nutzen kannst."}</p>`:`<p>Richte zuerst dein Claude-Konto ein, die Tech-Demo TD-01 zeigt wie.</p>`}</div>
- <div class="card"><div class="lbl">Deine nächsten drei Karten</div><div class="next">${r.next.map(cardLi).join("")}</div>${soon.length?`<p class="later">Kommt bald in die Community und passt auch zu dir. ${soon.map(id=>id+" "+esc(K[id].name)).join(", ")}.</p>`:""}</div>
+ <div class="card"><div class="lbl">Deine nächsten drei Aufgaben</div><div class="next">${r.next.map(cardLi).join("")}</div>${soon.length?`<p class="later">Kommt bald in die Community und passt auch zu dir. ${soon.map(id=>id+" "+esc(K[id].name)).join(", ")}.</p>`:""}</div>
  <div class="card"><div class="lbl">So viel pro Monat</div><div class="mon">${r.months.map((m,i)=>`<div><b>Monat ${i+1}</b>${m.join(", ")||"Wiederholen und festigen"}</div>`).join("")}</div></div>
  <div class="two"><div class="card"><div class="lbl">Wo du stehst</div><p>${r.stand}.</p></div><div class="card"><div class="lbl">Wo du hinwillst</div><p>${r.ziel}.</p></div></div>
  <div class="card"><div class="lbl">Grundlagen zuerst</div><p>${r.gl.map(g=>g+" "+esc(DATEN.grundlagen[g]||"")).join(", ")}.</p></div>
  <div class="card"><div class="lbl">Dein Claude-Tarif</div><p>${r.tarif}</p></div>
  ${r.nicht.length||exclU.length?`<div class="card"><div class="lbl">Erst mal liegen lassen</div><p>${[...r.nicht,...exclU.map(e=>e[0]+" "+esc(K[e[0]].name)+", "+e[1])].join(". ")}.</p></div>`:""}
  <div class="card"><div class="lbl">Warum</div><ul class="why">${r.why.map(w=>`<li>${esc(w)}</li>`).join("")||"<li>Keine besondere Regel hat gegriffen, die Reihenfolge folgt dem Schwerpunkt.</li>"}</ul></div>
- <div class="card"><div class="lbl">Und jetzt</div><p>Kopier deinen Fahrplan und stell dich in der Community in der Kategorie Vorstellen vor, mit Gewerk, Größe, Region und deiner ersten Karte.</p>
+ <div class="card"><div class="lbl">Und jetzt</div><p>Kopier deinen Fahrplan und stell dich in der Community in der Kategorie Vorstellen vor, mit Gewerk, Größe, Region und deiner ersten Aufgabe.</p>
   <div class="act" style="margin-top:12px"><button class="btn" type="button" id="copy">Fahrplan kopieren</button>${DATEN.skool?`<a class="btn light" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(DATEN.skool)}">Zur Community</a>`:""}<button class="btn light" type="button" onclick="window.print()">Drucken</button><span class="ok" id="copied" aria-live="polite"></span></div></div>`;
  $("res").hidden=false;$("copy").addEventListener("click",copy)}
 function text(){const {a,r}=last;const lab=k=>{const q=Q.find(x=>x.k===k);const v=a[k];return Array.isArray(v)?v.map(x=>q.o.find(o=>o[0]===x)[1]).join(", ")||"keiner":q.o.find(o=>o[0]===v)[1]};
@@ -168,8 +168,8 @@ function text(){const {a,r}=last;const lab=k=>{const q=Q.find(x=>x.k===k);const 
   `Gewerk ${lab("gewerk")}, ${lab("groesse")} Personen, Büro ${lab("buero")}`,
   `Zeit pro Woche ${lab("zeit")}, Anfragen ${lab("anfragen")}, Zeitfresser ${lab("fresser")}`,
   `Schwerpunkt ${PATHN[r.prim]}${r.sec?", danach "+PATHN[r.sec]:""}`,
-  `Erste Karte ${r.start?r.start+" "+K[r.start].name:"Claude-Konto einrichten"}`,
-  `Nächste Karten ${r.next.map(id=>id+" "+K[id].name).join(", ")}`].join("\n")}
+  `Erste Aufgabe ${r.start?r.start+" "+K[r.start].name:"Claude-Konto einrichten"}`,
+  `Nächste Aufgaben ${r.next.map(id=>id+" "+K[id].name).join(", ")}`].join("\n")}
 function copy(){const t=text();const done=()=>{$("copied").textContent="Kopiert"};
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done))}else fallback(t,done)}
 function fallback(t,done){const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){$("copied").textContent="Bitte markieren und kopieren"}document.body.removeChild(ta)}

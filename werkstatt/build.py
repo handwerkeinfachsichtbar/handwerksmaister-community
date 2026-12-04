@@ -241,7 +241,7 @@ def cm_rows(d, stamm, rev):
             zt = str(z)
         kurs, ordner = str(p.get("skool_kurs") or ""), p.get("skool_ordner") or ""
         if st in ("teilprozess", "variante", "zusammengefuehrt", "methode"):
-            ort = "Abschnitt in Karte %s" % p.get("elternkarte")
+            ort = "Abschnitt in Aufgabe %s" % p.get("elternkarte")
         elif kurs:
             ort = "Kurs %s %s, %s%s" % (kurs, stamm["kurse"].get(kurs, ""), "Ordner " if st == "eigene-karte" else "", ordner)
         else:
@@ -362,9 +362,9 @@ def generated_sections(d, stamm, p):
         if x in GL or st == "grundlage":
             need.append("Grundlage %s %s" % (x, name_of(d, x)))
         elif st == "eigene-karte":
-            need.append("Karte %s %s" % (x, name_of(d, x)))
+            need.append("Aufgabe %s %s" % (x, name_of(d, x)))
         else:
-            need.append("Abschnitt %s %s in Karte %s" % (x, name_of(d, x), P.get(x, {}).get("elternkarte", "")))
+            need.append("Abschnitt %s %s in Aufgabe %s" % (x, name_of(d, x), P.get(x, {}).get("elternkarte", "")))
     tools = [WZ[t].get("name", t) for t in lst(p.get("werkzeuge")) if t in WZ]
     k = str(p.get("datenschutzklasse"))
     gls = ["%s %s" % (g, GL[g].get("name", "")) for g in lst(p.get("grundlagen")) if g in GL]
