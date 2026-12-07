@@ -2,7 +2,8 @@
 """Build der Datenbasis handwerksmAIster-Community.
 
 Liest alle Dateien mit Datenkopf, prüft die Verknüpfungen und erzeugt den
-Ordner ausgabe/. Braucht nur Python 3.9 oder neuer, keine Zusatzpakete.
+Ordner ausgabe/. Ist in werkstatt/config.json website_pfad gesetzt, kommt der
+Betriebscheck zusätzlich nach public/betriebscheck/ der Website. Braucht nur Python 3.9 oder neuer, keine Zusatzpakete.
 
 Aufruf im Ordner der Datenbasis:
     python3 werkstatt/build.py
@@ -565,6 +566,15 @@ def main():
             print("Kopiert nach %s" % target)
         else:
             print("Ordner %s nicht gefunden, nichts kopiert." % target)
+    web = (cfg.get("website_pfad") or "").strip()
+    if web:
+        ziel = os.path.join(os.path.expanduser(web), "public", "betriebscheck")
+        if os.path.isdir(os.path.join(os.path.expanduser(web), "public")):
+            os.makedirs(ziel, exist_ok=True)
+            shutil.copy(os.path.join(OUT, "betriebscheck", "index.html"), os.path.join(ziel, "index.html"))
+            print("Betriebscheck kopiert nach %s. Danach in der Website committen, damit er online geht." % ziel)
+        else:
+            print("Website-Ordner %s nicht gefunden, Betriebscheck nicht kopiert." % web)
     online = sum(1 for c in cards if c["online"])
     print("%d Prozesse, %d Karten, davon %d online. %d für Skool exportiert, %d blockiert." % (len(P), len(cards), online, len(exported), len(blocked)))
     print("%d Fehler, %d Hinweise. Details in ausgabe/fehler.md" % (len(errors), len(hints)))

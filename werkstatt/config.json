@@ -1,6 +1,7 @@
 {
   "community_manager_pfad": "/Users/annebrussig/Projekte/handwerksmaister_community/handwerksmaister-community-manager",
-  "skool_link": "",
-  "impressum_link": "",
-  "datenschutz_link": ""
+  "skool_link": "https://www.skool.com/handwerksmaister-1093",
+  "impressum_link": "https://www.handwerk-einfach-sichtbar.de/impressum/",
+  "datenschutz_link": "https://www.handwerk-einfach-sichtbar.de/datenschutz/",
+  "website_pfad": "/Users/annebrussig/Projekte/hes-website"
 }
